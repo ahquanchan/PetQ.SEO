@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PetQ · Cẩm Nang Chăm Sóc Mèo Toàn Diện 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─────────────────────────── */
+:root{
+  --ink:    #1A1410;
+  --ink2:   #2C2218;
+  --amber:  #E8A020;
+  --amber2: #C98510;
+  --cream:  #FAF7F2;
+  --cream2: #F2EDE4;
+  --rule:   #E0D5C5;
+  --muted:  #7A6A56;
+  --light:  #FDF8F0;
+  --red:    #C94040;
+  --teal:   #2A7A6A;
+  --blue:   #2A5A8A;
+  --card-bg:#FFFFFF;
+  --shadow: 0 4px 24px rgba(26,20,10,.10);
+}
+
+/* ─── RESET ──────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ─── LANG SWITCHER ──────────────────── */
+.lang-bar{
+  background:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 48px;border-bottom:2px solid rgba(232,160,32,.3);
+}
+.lang-logo{
+  font-family:'Playfair Display',serif;
+  color:var(--amber);font-size:20px;letter-spacing:2px;
+  display:flex;align-items:center;gap:10px;
+}
+.lang-logo small{
+  color:#9A8A76;font-family:'DM Sans',sans-serif;
+  font-size:10px;letter-spacing:4px;font-weight:300;
+  border-left:1px solid #3A2E22;padding-left:12px;
+}
+.lang-btns{display:flex;gap:8px}
+.lang-btn{
+  padding:7px 20px;border-radius:4px;border:1.5px solid transparent;
+  font-size:12px;font-weight:600;letter-spacing:1px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .2s;
+}
+.lang-btn.active{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+.lang-btn:not(.active){background:transparent;color:#9A8A76;border-color:#3A2E22}
+.lang-btn:not(.active):hover{border-color:var(--amber);color:var(--amber)}
+
+/* ─── PAGE VISIBILITY ────────────────── */
+.lang-page{display:none}
+.lang-page.show{display:block}
+
+/* ─── HERO ───────────────────────────── */
+.hero{
+  background:var(--ink);color:#fff;
+  padding:72px 0 56px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;right:-120px;top:-120px;
+  width:560px;height:560px;border-radius:50%;
+  background:var(--amber);opacity:.055;pointer-events:none;
+}
+.hero::after{
+  content:'';position:absolute;left:-80px;bottom:-80px;
+  width:380px;height:380px;border-radius:50%;
+  background:var(--amber);opacity:.03;pointer-events:none;
+}
+.hero-inner{max-width:1100px;margin:0 auto;padding:0 48px}
+.hero-crumb{
+  font-size:11px;color:#6A5A48;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.hero-crumb span{color:var(--amber)}
+.hero-crumb::before{content:'›';color:#3A2E22;font-size:14px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.3);
+  color:var(--amber);padding:5px 14px;border-radius:20px;
+  font-size:11px;letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:22px;font-weight:600;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,4.5vw,58px);line-height:1.1;
+  font-weight:900;max-width:720px;margin-bottom:22px;
+}
+.hero h1 em{color:var(--amber);font-style:italic}
+.hero-desc{
+  font-size:16px;line-height:1.82;color:#B8A890;
+  max-width:620px;font-weight:300;margin-bottom:32px;
+}
+.hero-meta{
+  display:flex;gap:0;border-top:1px solid rgba(255,255,255,.1);
+  padding-top:28px;flex-wrap:wrap;
+}
+.hero-stat{
+  padding:0 32px 0 0;margin-right:32px;
+  border-right:1px solid rgba(255,255,255,.1);
+}
+.hero-stat:last-child{border-right:none}
+.hero-stat .n{
+  font-family:'Playfair Display',serif;
+  font-size:28px;font-weight:700;color:var(--amber);
+}
+.hero-stat .l{
+  font-size:11px;color:#6A5A48;letter-spacing:2px;
+  text-transform:uppercase;margin-top:2px;
+}
+
+/* ─── LAYOUT ─────────────────────────── */
+.page-body{
+  max-width:1100px;margin:0 auto;padding:56px 48px;
+  display:grid;grid-template-columns:1fr 288px;gap:48px;
+  align-items:start;
+}
+
+/* ─── SIDEBAR ────────────────────────── */
+.sidebar{position:sticky;top:24px}
+.toc-box{
+  background:var(--card-bg);border:1px solid var(--rule);
+  border-radius:12px;padding:28px;
+  box-shadow:var(--shadow);
+}
+.toc-box h3{
+  font-size:10px;text-transform:uppercase;letter-spacing:4px;
+  color:var(--amber2);margin-bottom:18px;font-weight:700;
+}
+.toc-list{list-style:none}
+.toc-list > li{
+  padding:8px 0;
+  border-bottom:1px solid var(--rule);
+}
+.toc-list > li:last-child{border-bottom:none}
+.toc-list > li > a{
+  font-size:13.5px;font-weight:500;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+  transition:color .2s;
+}
+.toc-list > li > a:hover{color:var(--amber)}
+.toc-list > li > a .dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--amber);opacity:.5;flex-shrink:0;
+}
+.toc-sub{list-style:none;padding:6px 0 2px 14px}
+.toc-sub li{padding:3px 0}
+.toc-sub li a{font-size:12px;color:var(--muted);transition:color .2s}
+.toc-sub li a:hover{color:var(--amber)}
+
+.petq-card{
+  background:var(--ink);color:#fff;
+  border-radius:12px;padding:24px;margin-top:20px;
+}
+.petq-card .pc-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:14px;font-weight:600;
+}
+.petq-card .pc-product{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:12px 14px;margin-bottom:10px;
+}
+.petq-card .pc-product:last-of-type{margin-bottom:16px}
+.petq-card .pc-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
+.petq-card .pc-desc{font-size:11.5px;color:#8A7A68;line-height:1.5}
+.petq-card .pc-btn{
+  display:block;background:var(--amber);color:var(--ink);
+  text-align:center;padding:10px;border-radius:6px;
+  font-weight:700;font-size:12px;letter-spacing:.5px;
+}
+.petq-card .pc-btn:hover{background:var(--amber2)}
+
+/* ─── MAIN CONTENT ───────────────────── */
+.intro-pull{
+  border-left:4px solid var(--amber);padding-left:28px;
+  margin-bottom:52px;
+}
+.intro-pull p{
+  font-family:'Playfair Display',serif;
+  font-size:20px;line-height:1.7;color:var(--ink);font-style:italic;
+}
+
+/* ─── SECTIONS ───────────────────────── */
+.section{margin-bottom:64px}
+.sec-head{
+  display:flex;align-items:center;gap:14px;margin-bottom:22px;
+  padding-bottom:18px;border-bottom:2px solid var(--rule);
+}
+.sec-num{
+  font-size:10px;letter-spacing:4px;text-transform:uppercase;
+  color:var(--amber);font-weight:700;white-space:nowrap;
+  padding-right:14px;border-right:1px solid var(--rule);
+}
+.sec-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:30px;font-weight:700;
+}
+.sec-body > p{
+  font-size:15.5px;line-height:1.88;color:#3A2E20;
+  margin-bottom:18px;
+}
+
+/* ─── SIGNAL GRID ────────────────────── */
+.signal-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;
+  gap:14px;margin:28px 0;
+}
+.signal-card{
+  background:var(--card-bg);border:1px solid var(--rule);
+  border-radius:10px;padding:20px;
+  transition:box-shadow .2s;
+}
+.signal-card:hover{box-shadow:var(--shadow)}
+.signal-card .sc-icon{font-size:24px;margin-bottom:10px}
+.signal-card h4{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+.signal-card p{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0}
+.signal-card.red{border-top:3px solid var(--red)}
+.signal-card.amber{border-top:3px solid var(--amber)}
+.signal-card.teal{border-top:3px solid var(--teal)}
+
+/* ─── SUB-TOPIC LINKS ────────────────── */
+.subtopic-list{margin:28px 0}
+.subtopic-item{
+  background:var(--card-bg);border:1px solid var(--rule);
+  border-radius:10px;padding:20px 24px;margin-bottom:12px;
+  display:flex;align-items:flex-start;gap:16px;
+  transition:border-color .2s,box-shadow .2s;
+}
+.subtopic-item:hover{
+  border-color:var(--amber);box-shadow:0 2px 16px rgba(232,160,32,.1);
+}
+.subtopic-item .st-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--cream2);display:flex;align-items:center;
+  justify-content:center;font-size:22px;flex-shrink:0;
+}
+.subtopic-item .st-body{flex:1}
+.subtopic-item .st-q{
+  font-weight:600;font-size:14.5px;color:var(--ink);
+  margin-bottom:5px;
+}
+.subtopic-item .st-a{
+  font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:10px;
+}
+.subtopic-item .st-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:700;color:var(--amber);
+  letter-spacing:.5px;text-transform:uppercase;
+}
+.subtopic-item .st-link::after{content:'→';transition:transform .2s}
+.subtopic-item:hover .st-link::after{transform:translateX(4px)}
+
+/* ─── CALLOUT / SOLUTION ─────────────── */
+.solution-box{
+  background:var(--ink);color:#fff;
+  border-radius:12px;padding:28px 32px;margin:28px 0;
+  display:flex;gap:24px;align-items:flex-start;
+}
+.solution-box .sb-icon{
+  font-size:32px;flex-shrink:0;margin-top:2px;
+}
+.solution-box .sb-label{
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--amber);margin-bottom:8px;font-weight:700;
+}
+.solution-box h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.solution-box p{font-size:13.5px;color:#B8A890;line-height:1.7;margin-bottom:12px}
+.solution-box .sb-products{display:flex;flex-wrap:wrap;gap:8px}
+.solution-box .sb-tag{
+  background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);
+  color:var(--amber);padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;
+}
+.solution-box .sb-link{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--amber);font-size:13px;font-weight:600;margin-top:12px;
+}
+
+/* ─── READ-MORE BAND ─────────────────── */
+.readmore-band{
+  border:1.5px dashed var(--rule);border-radius:10px;
+  padding:20px 24px;margin:24px 0;
+  display:flex;align-items:center;gap:16px;
+  background:var(--light);
+}
+.readmore-band .rb-icon{font-size:24px;flex-shrink:0}
+.readmore-band .rb-text{font-size:13.5px;color:var(--muted);line-height:1.65;flex:1}
+.readmore-band .rb-text strong{display:block;font-size:14.5px;color:var(--ink);margin-bottom:3px}
+.readmore-band .rb-text a{color:var(--amber);font-weight:700}
+
+/* ─── FAQ MINI ───────────────────────── */
+.faq-mini{margin:24px 0}
+.faq-item{
+  background:var(--cream2);border-radius:8px;padding:16px 20px;
+  margin-bottom:10px;border-left:3px solid var(--amber);
+}
+.faq-item h4{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.faq-item p{font-size:13px;color:var(--muted);line-height:1.65;margin:0}
+
+/* ─── CTA STRIP ──────────────────────── */
+.cta-strip{
+  background:linear-gradient(120deg,var(--ink) 0%,#2C1808 100%);
+  border-radius:16px;padding:52px;text-align:center;
+  margin-top:64px;position:relative;overflow:hidden;
+}
+.cta-strip::before{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:280px;height:280px;border-radius:50%;
+  background:var(--amber);opacity:.08;
+}
+.cta-strip h3{
+  font-family:'Playfair Display',serif;
+  font-size:30px;color:#fff;margin-bottom:12px;
+}
+.cta-strip p{color:#8A7A68;font-size:15px;margin-bottom:28px}
+.cta-strip .cta-btn{
+  display:inline-block;background:var(--amber);color:var(--ink);
+  padding:15px 42px;border-radius:6px;font-weight:700;
+  font-size:13px;letter-spacing:1px;text-transform:uppercase;
+}
+.cta-strip .cta-btn:hover{background:var(--amber2)}
+
+/* ─── ZH FONT OVERRIDE ───────────────── */
+.zh *{font-family:'Noto Serif SC','DM Sans',sans-serif}
+.zh .hero h1,.zh .section h2,.zh .intro-pull p{
+  font-family:'Noto Serif SC',serif;
+}
+
+/* ─── FOOTER ─────────────────────────── */
+.site-footer{
+  background:var(--ink2);color:#6A5A48;
+  text-align:center;padding:24px;font-size:12px;
+  border-top:1px solid #2A1E14;letter-spacing:.5px;
+}
+.site-footer a{color:var(--amber)}
+
+/* ─── RESPONSIVE ─────────────────────── */
+@media(max-width:880px){
+  .page-body{grid-template-columns:1fr;padding:32px 24px}
+  .sidebar{position:static}
+  .signal-grid{grid-template-columns:1fr 1fr}
+  .hero-inner{padding:0 24px}
+  .lang-bar{padding:12px 24px}
+  .hero-meta{gap:24px}
+}
+@media(max-width:580px){
+  .signal-grid{grid-template-columns:1fr}
+  .solution-box{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ─── LANG BAR ──────────────────────── -->
+<div class="lang-bar">
+  <div class="lang-logo">
+    PetQ <small>BEST CHOICE FOR CATS</small>
+  </div>
+  <div class="lang-btns">
+    <button class="lang-btn active" onclick="switchLang('vi')">🇻🇳 Tiếng Việt</button>
+    <button class="lang-btn" onclick="switchLang('zh')">🇨🇳 简体中文</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TIẾNG VIỆT
+════════════════════════════════════════ -->
+<div class="lang-page show" id="page-vi">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-crumb">petq.vn › Blog › <span>Cẩm nang chăm sóc mèo</span></div>
+      <div class="hero-tag">🐾 Cẩm nang toàn diện · PetQ 2025</div>
+      <h1>Nuôi Mèo Đúng Cách —<br><em>Cẩm Nang Từ A Đến Z</em><br>Cho Chủ Mèo Việt</h1>
+      <p class="hero-desc">Tổng quan đầy đủ về sức khỏe, hành vi và dinh dưỡng mèo: nhận biết dấu hiệu bất thường sớm, hiểu tâm lý bé, và xây dựng chế độ ăn đúng chuẩn — mọi kiến thức bạn cần trong một trang.</p>
+      <div class="hero-meta">
+        <div class="hero-stat"><div class="n">3</div><div class="l">Chủ đề lớn</div></div>
+        <div class="hero-stat"><div class="n">9+</div><div class="l">Nội dung chuyên sâu</div></div>
+        <div class="hero-stat"><div class="n">8'</div><div class="l">Thời gian đọc</div></div>
+        <div class="hero-stat"><div class="n">2025</div><div class="l">Cập nhật mới nhất</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <!-- MAIN -->
+    <main>
+      <div class="intro-pull">
+        <p>Mèo không bao giờ tự nói cho bạn biết chúng đang cảm thấy thế nào — nhưng chúng luôn đang cố gắng truyền đạt điều đó theo cách riêng. Cẩm nang này là chìa khóa để bạn học cách lắng nghe.</p>
+      </div>
+
+      <!-- ── SECTION 1 ── -->
+      <section class="section" id="vi-s1">
+        <div class="sec-head">
+          <span class="sec-num">Phần 01</span>
+          <h2>🔴 Dấu Hiệu Bất Thường Ở Mèo</h2>
+        </div>
+        <div class="sec-body">
+          <p>Mèo là loài che giấu bệnh tật — đây là bản năng sinh tồn từ tổ tiên hoang dã, giúp chúng tránh bị kẻ thù phát hiện khi yếu đuối. Hệ quả là khi bé để lộ dấu hiệu ra ngoài, tình trạng thực tế bên trong thường đã ở mức nghiêm trọng hơn vẻ ngoài.</p>
+          <p>Chủ mèo cần nắm ba mức độ phản ứng: <strong>khẩn cấp</strong> (đến bác sĩ ngay trong ngày), <strong>theo dõi</strong> (quan sát 24–48 giờ) và <strong>ghi nhớ</strong> (điều chỉnh thức ăn hoặc môi trường).</p>
+
+          <div class="signal-grid">
+            <div class="signal-card red">
+              <div class="sc-icon">🚨</div>
+              <h4>Khẩn cấp — đi ngay</h4>
+              <p>Thở khò khè, co giật, không đi tiểu được, nôn ra máu, ngất xỉu hoặc kêu đau dữ dội khi chạm vào.</p>
+            </div>
+            <div class="signal-card amber">
+              <div class="sc-icon">⚠️</div>
+              <h4>Theo dõi 24–48 giờ</h4>
+              <p>Bỏ ăn, tiêu chảy hoặc phân nhão, rụng lông bất thường, ngủ li bì hơn thường lệ, chảy dãi bất thường.</p>
+            </div>
+            <div class="signal-card teal">
+              <div class="sc-icon">📋</div>
+              <h4>Điều chỉnh lâu dài</h4>
+              <p>Mèo hay nôn bọt trắng buổi sáng, phân lúc rắn lúc nhão theo chu kỳ, lông xỉn màu hoặc dễ rụng.</p>
+            </div>
+          </div>
+
+          <p>Nhiều triệu chứng nhóm 2 và 3 — đặc biệt là vấn đề tiêu hóa mãn tính — có thể được cải thiện đáng kể chỉ bằng cách <strong>thay đổi chất lượng thức ăn</strong>, không nhất thiết cần can thiệp y tế.</p>
+
+          <!-- Sub-topics -->
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="st-icon">🫀</div>
+              <div class="st-body">
+                <div class="st-q">"Mèo nôn ra bọt trắng, đi phân nhão — bé bị gì và tôi phải làm gì?"</div>
+                <div class="st-a">Hướng dẫn phân biệt nôn sinh lý (bình thường) vs nôn bệnh lý, xử lý tại gia trong 24 giờ đầu, và dấu hiệu cụ thể cần đến bác sĩ thú y ngay.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">😿</div>
+              <div class="st-body">
+                <div class="st-q">"Mèo kêu đau khi chạm vào — tôi cần xử lý như thế nào?"</div>
+                <div class="st-a">Giải thích các vùng cơ thể nhạy cảm, nguyên nhân phổ biến (áp-xe, chấn thương, viêm nội tạng) và quy trình sơ cứu an toàn trước khi đến phòng khám.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">💧</div>
+              <div class="st-body">
+                <div class="st-q">"Mèo không chịu uống nước — nguy hiểm thế nào và cách khắc phục?"</div>
+                <div class="st-a">Nguy cơ sỏi thận và tắc tiết niệu ở mèo đực thiến, 5 mẹo thực tế giúp mèo uống nhiều hơn, và vai trò của thức ăn ướt trong việc bù nước.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-box">
+            <div class="sb-icon">💡</div>
+            <div>
+              <div class="sb-label">Giải pháp từ PetQ</div>
+              <h4>Hệ tiêu hóa nhạy cảm? Bắt đầu từ thức ăn đúng chất</h4>
+              <p>Nhiều vấn đề tiêu hóa mãn tính xuất phát từ thức ăn kém chất lượng, nhiều phụ gia hoặc hàm lượng ngũ cốc quá cao. Dòng hạt Churro C90 của PetQ được phát triển với ≥90% protein từ thịt thật, không chứa ngũ cốc gây hại — giúp hệ tiêu hóa của bé hoạt động ổn định hơn.</p>
+              <div class="sb-products">
+                <span class="sb-tag">Churro C90 — Mèo trưởng thành</span>
+                <span class="sb-tag">Churro C90U — Chăm sóc tiết niệu</span>
+                <span class="sb-tag">Pate sữa dê PetQ — Bổ sung ẩm</span>
+              </div>
+              <a href="https://petq.vn/collections/thuc-an-thu-cung" class="sb-link">Xem tất cả sản phẩm →</a>
+            </div>
+          </div>
+
+          <div class="readmore-band">
+            <div class="rb-icon">📚</div>
+            <div class="rb-text">
+              <strong>Cẩm nang chuyên sâu: Nhận biết &amp; Xử lý dấu hiệu bất thường ở mèo</strong>
+              Danh sách đầy đủ 15+ triệu chứng, phân loại mức độ, hướng dẫn sơ cứu tại gia và thời điểm cần đến bác sĩ →
+              <a href="#">Đọc ngay →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 2 ── -->
+      <section class="section" id="vi-s2">
+        <div class="sec-head">
+          <span class="sec-num">Phần 02</span>
+          <h2>🧠 Tâm Lý &amp; Hành Vi Mèo</h2>
+        </div>
+        <div class="sec-body">
+          <p>Mèo không phải chó nhỏ. Chúng có quá trình thuần hóa khác biệt và vẫn giữ phần lớn bản năng hoang dã — tự lập, lãnh thổ, và giao tiếp qua hệ thống tín hiệu tinh tế mà chủ nuôi cần học cách đọc.</p>
+          <p>Sự hiểu lầm giữa chủ và mèo thường xuất phát từ việc áp đặt logic của người lên hành vi của mèo. Khi bạn hiểu lý do đằng sau mỗi hành vi — mối quan hệ của bạn với bé sẽ thay đổi hoàn toàn.</p>
+
+          <div class="faq-mini">
+            <div class="faq-item">
+              <h4>🌙 Tại sao mèo "chạy điên" vào ban đêm (ZOOMIES)?</h4>
+              <p>Hoàn toàn bình thường — mèo tích năng lượng ban ngày và xả vào lúc chạng vạng/đêm khuya theo nhịp sinh học tự nhiên. Giải pháp: chơi cùng bé 15–20 phút trước giờ ngủ.</p>
+            </div>
+            <div class="faq-item">
+              <h4>📦 Tại sao mèo thích chui vào hộp carton?</h4>
+              <p>Không gian hẹp tạo cảm giác được bảo vệ — bản năng ẩn náu giúp giảm stress. Hãy tạo cho bé các góc khuất, nhà cây hoặc hộp chứa an toàn trong nhà.</p>
+            </div>
+            <div class="faq-item">
+              <h4>😰 Làm sao biết mèo đang bị stress thực sự?</h4>
+              <p>Liếm lông đến hói da, đi vệ sinh sai chỗ, trốn tránh liên tục, hung hăng đột ngột — những điều này không phải "mèo hư" mà là tiếng kêu cầu cứu từ tâm lý bé.</p>
+            </div>
+          </div>
+
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="st-icon">🌙</div>
+              <div class="st-body">
+                <div class="st-q">"Vì sao mèo 'chạy điên' lúc 2 giờ sáng? Và làm sao để ngủ yên giấc?"</div>
+                <div class="st-a">Giải thích nhịp sinh học của mèo (crepuscular), tại sao ZOOMIES xảy ra nhiều hơn ở mèo trong nhà, và 6 cách thực tế để giảm hành vi phá giấc về đêm.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">💚</div>
+              <div class="st-body">
+                <div class="st-q">"Dấu hiệu mèo thích bạn vs. không thích bạn — Ngôn ngữ cơ thể mèo"</div>
+                <div class="st-a">Bộ từ điển đầy đủ ngôn ngữ đuôi, tai, mắt và tư thế cơ thể của mèo. Khi nào là "tôi yêu bạn", khi nào là "đừng chạm vào tôi ngay bây giờ".</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">😰</div>
+              <div class="st-body">
+                <div class="st-q">"Dấu hiệu mèo bị stress — Cách giảm stress hiệu quả tại nhà"</div>
+                <div class="st-a">Nguyên nhân stress phổ biến (thay đổi môi trường, thú cưng mới, tiếng ồn), cách tạo môi trường an toàn và khi nào stress mèo cần can thiệp y tế.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-box">
+            <div class="sb-icon">🎮</div>
+            <div>
+              <div class="sb-label">Giải pháp từ PetQ</div>
+              <h4>Mèo vận động đủ = Mèo ít stress, ít phá đêm</h4>
+              <p>Môi trường thiếu kích thích là nguyên nhân hàng đầu gây stress và hành vi phá phách ở mèo trong nhà. Đồ chơi tương tác, nhà cây và trụ cào móng không chỉ là "phụ kiện" mà là nhu cầu thiết yếu về phúc lợi.</p>
+              <div class="sb-products">
+                <span class="sb-tag">Đồ chơi tương tác FOFOS</span>
+                <span class="sb-tag">Nhà cây cho mèo</span>
+                <span class="sb-tag">Trụ cào móng</span>
+              </div>
+              <a href="https://petq.vn/collections/do-choi-cho-meo" class="sb-link">Xem đồ chơi &amp; nội thất →</a>
+            </div>
+          </div>
+
+          <div class="readmore-band">
+            <div class="rb-icon">🔍</div>
+            <div class="rb-text">
+              <strong>Cẩm nang chuyên sâu: Hiểu Ngôn Ngữ &amp; Tâm Lý Mèo</strong>
+              Giải mã 12 hành vi phổ biến, bộ từ điển ngôn ngữ cơ thể đầy đủ và hướng dẫn tạo môi trường chống stress →
+              <a href="#">Đọc ngay →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 3 ── -->
+      <section class="section" id="vi-s3">
+        <div class="sec-head">
+          <span class="sec-num">Phần 03</span>
+          <h2>🥩 Nhập Môn Dinh Dưỡng Cho Mèo</h2>
+        </div>
+        <div class="sec-body">
+          <p>Hiểu một điều cốt lõi: mèo là <em>obligate carnivore</em> — động vật ăn thịt bắt buộc. Cơ thể chúng không tự tổng hợp được taurine, arachidonic acid và vitamin A hoạt tính từ thực vật. Những dưỡng chất này <strong>chỉ tồn tại trong mô động vật</strong>. Đây là lý do mà thức ăn "trông rẻ, trông ổn" với nguyên liệu chủ yếu là ngũ cốc và phụ gia có thể gây hại nghiêm trọng về lâu dài.</p>
+          <p>Khi chọn thức ăn, hãy lật mặt sau bao bì và đọc phần "Thành phần": nguồn protein phải đứng <strong>đầu tiên</strong>, từ thịt thật có tên cụ thể (gà, cá hồi, bò), không phải "bột thịt gia súc hỗn hợp" hay "phụ phẩm không xác định".</p>
+
+          <div class="signal-grid">
+            <div class="signal-card amber">
+              <div class="sc-icon">✅</div>
+              <h4>Thành phần TỐT</h4>
+              <p>"Thịt gà tươi", "cá hồi", "thịt bò", protein &gt;30%, không có ngũ cốc (grain-free), ít tinh bột.</p>
+            </div>
+            <div class="signal-card red">
+              <div class="sc-icon">❌</div>
+              <h4>Thành phần CẦN TRÁNH</h4>
+              <p>"Bột ngô", "lúa mì", "phụ phẩm gia súc", chất bảo quản nhân tạo (BHA, BHT, Ethoxyquin).</p>
+            </div>
+            <div class="signal-card teal">
+              <div class="sc-icon">💧</div>
+              <h4>Đừng quên nước</h4>
+              <p>Mèo ăn hạt khô cần uống đủ nước. Kết hợp pate hoặc thức ăn ướt để tránh sỏi thận &amp; tắc tiết niệu.</p>
+            </div>
+          </div>
+
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="st-icon">🐱</div>
+              <div class="st-body">
+                <div class="st-q">"Mèo 3 tháng tuổi nên ăn gì? Hạt hay pate? Khẩu phần bao nhiêu là đủ?"</div>
+                <div class="st-a">Hướng dẫn đầy đủ dinh dưỡng cho mèo con từ cai sữa đến 12 tháng: lịch cho ăn, lượng ăn theo cân nặng, chuyển đổi thức ăn an toàn và dấu hiệu mèo con đang ăn đủ chất.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">🍽️</div>
+              <div class="st-body">
+                <div class="st-q">"Nên chọn hạt hay pate cho mèo? Grain-free là gì — có cần thiết không?"</div>
+                <div class="st-a">So sánh chi tiết ưu nhược điểm hạt và pate, giải thích grain-free, và cách xây dựng khẩu phần kết hợp tối ưu cho từng giai đoạn và tình trạng sức khỏe.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">😾</div>
+              <div class="st-body">
+                <div class="st-q">"Mèo biếng ăn, kén ăn kéo dài phải làm gì? Cách xử lý hiệu quả"</div>
+                <div class="st-a">Phân biệt biếng ăn do bệnh vs. do tâm lý vs. do kén chọn, 8 bước thực tế kéo mèo trở lại bữa ăn đúng giờ, và khi nào biếng ăn trở thành vấn đề y tế.</div>
+                <a href="#" class="st-link">Đọc bài chi tiết</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-box">
+            <div class="sb-icon">🏆</div>
+            <div>
+              <div class="sb-label">Giải pháp từ PetQ</div>
+              <h4>Bộ sản phẩm dinh dưỡng chuyên biệt theo từng nhu cầu</h4>
+              <p>PetQ cung cấp dòng thức ăn được phát triển dựa trên nghiên cứu dinh dưỡng mèo chuyên sâu — không phải "một sản phẩm cho tất cả" mà là giải pháp riêng biệt cho từng giai đoạn và vấn đề sức khỏe.</p>
+              <div class="sb-products">
+                <span class="sb-tag">C90K — Mèo con &amp; kitten</span>
+                <span class="sb-tag">C90 — Mèo trưởng thành</span>
+                <span class="sb-tag">C90U — Tiết niệu</span>
+                <span class="sb-tag">Pate sữa dê — Mèo kén ăn</span>
+                <span class="sb-tag">D90K — Mèo cao tuổi</span>
+              </div>
+              <a href="https://petq.vn/collections/thuc-an-thu-cung" class="sb-link">Xem toàn bộ dòng thức ăn →</a>
+            </div>
+          </div>
+
+          <div class="readmore-band">
+            <div class="rb-icon">🌿</div>
+            <div class="rb-text">
+              <strong>Cẩm nang chuyên sâu: Dinh Dưỡng Mèo Từ A Đến Z</strong>
+              Hướng dẫn đọc thành phần thức ăn, lịch cho ăn theo độ tuổi, so sánh top thương hiệu tại Việt Nam và cách xử lý mèo biếng ăn →
+              <a href="#">Đọc ngay →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="cta-strip">
+        <h3>PetQ — Best Choice for Cats 🐾</h3>
+        <p>Chất lượng sản phẩm luôn được đặt lên hàng đầu. Bạn có thể không tìm thấy sản phẩm rẻ nhất tại PetQ — nhưng chắc chắn sẽ tìm thấy sản phẩm thật sự xứng đáng với bé.</p>
+        <a href="https://petq.vn" class="cta-btn">Khám phá PetQ ngay →</a>
+      </div>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="toc-box">
+        <h3>Mục lục</h3>
+        <ul class="toc-list">
+          <li><a href="#vi-s1"><span class="dot"></span>🔴 Dấu hiệu bất thường</a>
+            <ul class="toc-sub">
+              <li><a href="#">→ Mèo nôn bọt trắng, phân nhão</a></li>
+              <li><a href="#">→ Mèo kêu đau khi chạm vào</a></li>
+              <li><a href="#">→ Mèo không chịu uống nước</a></li>
+            </ul>
+          </li>
+          <li><a href="#vi-s2"><span class="dot"></span>🧠 Tâm lý &amp; hành vi</a>
+            <ul class="toc-sub">
+              <li><a href="#">→ Mèo chạy điên ban đêm</a></li>
+              <li><a href="#">→ Ngôn ngữ cơ thể mèo</a></li>
+              <li><a href="#">→ Dấu hiệu &amp; cách giảm stress</a></li>
+            </ul>
+          </li>
+          <li><a href="#vi-s3"><span class="dot"></span>🥩 Nhập môn dinh dưỡng</a>
+            <ul class="toc-sub">
+              <li><a href="#">→ Mèo con 3 tháng ăn gì</a></li>
+              <li><a href="#">→ Hạt vs Pate, Grain-free</a></li>
+              <li><a href="#">→ Xử lý mèo biếng ăn</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="petq-card">
+        <div class="pc-label">🛒 Sản phẩm nổi bật</div>
+        <div class="pc-product">
+          <div class="pc-name">Hạt Churro C90</div>
+          <div class="pc-desc">≥90% protein động vật · Grain-free · Mèo trưởng thành</div>
+        </div>
+        <div class="pc-product">
+          <div class="pc-name">Hạt Churro C90K</div>
+          <div class="pc-desc">Chuyên biệt mèo con &amp; kitten · DHA não bộ</div>
+        </div>
+        <div class="pc-product">
+          <div class="pc-name">Hạt C90U · Tiết niệu</div>
+          <div class="pc-desc">Bảo vệ thận &amp; đường tiết niệu · Mèo ít uống nước</div>
+        </div>
+        <div class="pc-product">
+          <div class="pc-name">Pate Sữa Dê PetQ</div>
+          <div class="pc-desc">Bổ sung ẩm · Kích thích ăn · Mèo kén ăn</div>
+        </div>
+        <a href="https://petq.vn/collections/all" class="pc-btn">Xem tất cả sản phẩm →</a>
+      </div>
+    </aside>
+  </div>
+</div><!-- /vi -->
+
+<!-- ════════════════════════════════════════
+     简体中文
+════════════════════════════════════════ -->
+<div class="lang-page zh" id="page-zh">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-crumb">petq.vn › 博客 › <span>猫咪养护完全指南</span></div>
+      <div class="hero-tag">🐾 全方位养猫指南 · PetQ 2025</div>
+      <h1>科学养猫 —<br><em>从入门到精通的</em><br>猫咪护理手册</h1>
+      <p class="hero-desc">涵盖猫咪健康异常信号识别、行为心理解读与科学营养建立三大核心主题 — 新手老手都适用的权威参考指南。</p>
+      <div class="hero-meta">
+        <div class="hero-stat"><div class="n">3</div><div class="l">核心主题</div></div>
+        <div class="hero-stat"><div class="n">9+</div><div class="l">专题深度文章</div></div>
+        <div class="hero-stat"><div class="n">8'</div><div class="l">阅读时长</div></div>
+        <div class="hero-stat"><div class="n">2025</div><div class="l">最新更新</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-body">
+    <main>
+      <div class="intro-pull">
+        <p>猫咪从不用语言告诉你它的感受——但它一直在用自己的方式尝试表达。这本手册，就是帮你学会倾听的钥匙。</p>
+      </div>
+
+      <!-- ── SECTION 1 ZH ── -->
+      <section class="section" id="zh-s1">
+        <div class="sec-head">
+          <span class="sec-num">第 01 章</span>
+          <h2>🔴 猫咪异常信号识别</h2>
+        </div>
+        <div class="sec-body">
+          <p>猫咪隐藏病痛是源于野生祖先的生存本能——在自然界中示弱意味着被天敌猎杀的风险。这意味着当猫咪表现出异常时，其内部实际状况往往比外表更加严重。</p>
+          <p>铲屎官需要掌握三个应对级别：<strong>紧急</strong>（当天就诊）、<strong>观察</strong>（24–48小时监测）和<strong>调整</strong>（改善饮食或环境）。</p>
+
+          <div class="signal-grid">
+            <div class="signal-card red">
+              <div class="sc-icon">🚨</div>
+              <h4>紧急 — 立即就诊</h4>
+              <p>呼吸喘鸣、抽搐、无法排尿、呕血、晕厥或触摸时剧烈嚎叫。</p>
+            </div>
+            <div class="signal-card amber">
+              <div class="sc-icon">⚠️</div>
+              <h4>观察 24–48 小时</h4>
+              <p>拒食、腹泻或软便、异常脱毛、嗜睡超过平时、异常流涎。</p>
+            </div>
+            <div class="signal-card teal">
+              <div class="sc-icon">📋</div>
+              <h4>长期调整</h4>
+              <p>早晨频繁吐白沫、大便时硬时软、毛色暗沉易脱落。</p>
+            </div>
+          </div>
+
+          <p>第2、3类症状中，许多慢性消化问题仅需<strong>更换高品质猫粮</strong>就能显著改善，无需医疗干预。</p>
+
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="st-icon">🫀</div>
+              <div class="st-body">
+                <div class="st-q">"猫咪吐白沫、软便是怎么了？在家怎么处理？"</div>
+                <div class="st-a">区分生理性呕吐（正常）与病理性呕吐，前24小时居家处理指南，以及需要立即就医的具体预警信号。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">😿</div>
+              <div class="st-body">
+                <div class="st-q">"猫咪一碰就叫痛 — 该如何正确应对？"</div>
+                <div class="st-a">讲解猫咪敏感部位、常见原因（脓肿、外伤、内脏炎症）及前往诊所前的安全急救流程。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">💧</div>
+              <div class="st-body">
+                <div class="st-q">"猫咪不爱喝水有多危险？5个实用解决方法"</div>
+                <div class="st-a">分析绝育雄猫泌尿道堵塞风险、5个让猫多喝水的实用技巧，以及湿粮在补水中的关键作用。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-box">
+            <div class="sb-icon">💡</div>
+            <div>
+              <div class="sb-label">PetQ 解决方案</div>
+              <h4>肠胃敏感？从选对粮食开始</h4>
+              <p>许多慢性消化问题源于劣质猫粮中的添加剂和过高碳水化合物。PetQ Churro C90系列以≥90%真实动物蛋白为基础，不含有害谷物——帮助猫咪消化系统更稳定运作。</p>
+              <div class="sb-products">
+                <span class="sb-tag">Churro C90 — 成猫配方</span>
+                <span class="sb-tag">Churro C90U — 泌尿护理</span>
+                <span class="sb-tag">羊奶主食罐 — 补充水分</span>
+              </div>
+              <a href="https://petq.vn/collections/thuc-an-thu-cung" class="sb-link">查看全部产品 →</a>
+            </div>
+          </div>
+
+          <div class="readmore-band">
+            <div class="rb-icon">📚</div>
+            <div class="rb-text">
+              <strong>专题深度文章：猫咪异常信号识别与居家处理完全指南</strong>
+              15+症状完整清单、严重程度分级、居家急救指引及何时必须就医 →
+              <a href="#">立即阅读 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 2 ZH ── -->
+      <section class="section" id="zh-s2">
+        <div class="sec-head">
+          <span class="sec-num">第 02 章</span>
+          <h2>🧠 猫咪心理与行为解读</h2>
+        </div>
+        <div class="sec-body">
+          <p>猫咪不是小型犬。它们经历了截然不同的驯化过程，仍保留了大量野性本能——独立、领地意识强，通过精密的信号系统进行交流，而这套系统需要铲屎官主动学习解读。</p>
+          <p>主人与猫咪之间的误解，通常源于用人类逻辑强加于猫咪行为。当你真正理解每个行为背后的原因，你们之间的关系将发生质的转变。</p>
+
+          <div class="faq-mini">
+            <div class="faq-item">
+              <h4>🌙 为什么猫咪深夜"发疯"狂奔（ZOOMIES）？</h4>
+              <p>这是完全正常的——猫咪按照自身昼行节律在白天储积能量，于黄昏或深夜集中释放。解决方案：睡前陪玩15–20分钟。</p>
+            </div>
+            <div class="faq-item">
+              <h4>📦 为什么猫咪喜欢钻纸箱？</h4>
+              <p>狭小空间提供安全感——这是减压的本能庇护行为。应在家中为猫咪设置隐蔽角落、猫爬架或安全箱。</p>
+            </div>
+            <div class="faq-item">
+              <h4>😰 如何判断猫咪是否真的在应激？</h4>
+              <p>过度舔毛致秃、在错误地点如厕、持续躲避、突然攻击行为——这些不是"猫咪变坏"，而是心理上的求救信号。</p>
+            </div>
+          </div>
+
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="st-icon">🌙</div>
+              <div class="st-body">
+                <div class="st-q">"为什么猫咪凌晨2点突然狂奔？如何改善让全家安睡？"</div>
+                <div class="st-a">解析猫咪晨昏觉醒节律（crepuscular），室内猫ZOOMIES高发原因，以及6种减少夜间骚扰的实用方法。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">💚</div>
+              <div class="st-body">
+                <div class="st-q">"猫咪喜欢你 vs. 不喜欢你的信号 — 肢体语言完全解码"</div>
+                <div class="st-a">尾巴、耳朵、眼睛、体态的完整信号词典。何时是"我爱你"，何时是"现在别碰我"的精准辨别。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">😰</div>
+              <div class="st-body">
+                <div class="st-q">"猫咪应激的表现与居家减压方法 — 完整处理指南"</div>
+                <div class="st-a">常见应激诱因（环境变化、新成员加入、噪音），营造安心空间的方法，以及应激何时需要兽医行为学干预。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-box">
+            <div class="sb-icon">🎮</div>
+            <div>
+              <div class="sb-label">PetQ 解决方案</div>
+              <h4>足够的运动 = 更少应激，更少夜间捣乱</h4>
+              <p>缺乏刺激是室内猫应激和问题行为的首要原因。互动玩具、猫爬架和猫抓板不仅是"配件"，更是猫咪福利的必需品。</p>
+              <div class="sb-products">
+                <span class="sb-tag">FOFOS 互动玩具系列</span>
+                <span class="sb-tag">猫爬树 / 猫抓板</span>
+                <span class="sb-tag">ZEZE 猫窝系列</span>
+              </div>
+              <a href="https://petq.vn/collections/do-choi-cho-meo" class="sb-link">查看玩具与家具 →</a>
+            </div>
+          </div>
+
+          <div class="readmore-band">
+            <div class="rb-icon">🔍</div>
+            <div class="rb-text">
+              <strong>专题深度文章：读懂猫咪的心理与肢体语言</strong>
+              12个常见行为全解析、肢体语言完整词典、防应激环境搭建指南 →
+              <a href="#">立即阅读 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SECTION 3 ZH ── -->
+      <section class="section" id="zh-s3">
+        <div class="sec-head">
+          <span class="sec-num">第 03 章</span>
+          <h2>🥩 猫咪营养入门指南</h2>
+        </div>
+        <div class="sec-body">
+          <p>理解一个核心事实：猫咪是<em>专性肉食动物（obligate carnivore）</em>。它们的身体无法从植物中自行合成牛磺酸、花生四烯酸和活性维生素A。这些营养素<strong>只存在于动物组织中</strong>。这就是为什么以谷物和添加剂为主的"看起来还行"的猫粮，长期来看可能造成严重危害。</p>
+          <p>选购猫粮时，请翻到包装背面查看"配料表"：蛋白质来源必须<strong>排在第一位</strong>，且是具体名称的真实肉类（鸡肉、三文鱼、牛肉），而非"混合畜禽肉粉"或"不明副产品"。</p>
+
+          <div class="signal-grid">
+            <div class="signal-card amber">
+              <div class="sc-icon">✅</div>
+              <h4>优质配料特征</h4>
+              <p>"新鲜鸡肉"、"三文鱼"、"牛肉"，蛋白质&gt;30%，无谷物（grain-free），低碳水化合物。</p>
+            </div>
+            <div class="signal-card red">
+              <div class="sc-icon">❌</div>
+              <h4>需避开的配料</h4>
+              <p>"玉米粉"、"小麦"、"不明畜禽副产品"、人工防腐剂（BHA、BHT、乙氧基喹）。</p>
+            </div>
+            <div class="signal-card teal">
+              <div class="sc-icon">💧</div>
+              <h4>别忘了补水</h4>
+              <p>长期喂干粮的猫咪需保证饮水。建议搭配主食罐或湿粮，预防肾结石和泌尿道堵塞。</p>
+            </div>
+          </div>
+
+          <div class="subtopic-list">
+            <div class="subtopic-item">
+              <div class="st-icon">🐱</div>
+              <div class="st-body">
+                <div class="st-q">"3个月幼猫吃什么？干粮还是湿粮？每天喂多少合适？"</div>
+                <div class="st-a">从断奶到12月龄幼猫完整营养指南：喂食时间表、按体重的喂食量、安全换粮方法以及幼猫营养达标的判断标准。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">🍽️</div>
+              <div class="st-body">
+                <div class="st-q">"猫粮选干粮还是湿粮？无谷物（Grain-free）到底有没有必要？"</div>
+                <div class="st-a">干粮与湿粮优缺点详细对比，无谷物配方的科学解读，以及针对不同年龄和健康状况的最优组合喂食方案。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+            <div class="subtopic-item">
+              <div class="st-icon">😾</div>
+              <div class="st-body">
+                <div class="st-q">"猫咪长期厌食、挑食怎么办？8步有效解决方案"</div>
+                <div class="st-a">区分病理性厌食、心理性厌食与挑食行为，8个让猫咪重回规律进食的实操步骤，以及厌食何时演变为医疗问题的判断依据。</div>
+                <a href="#" class="st-link">阅读详细文章</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="solution-box">
+            <div class="sb-icon">🏆</div>
+            <div>
+              <div class="sb-label">PetQ 解决方案</div>
+              <h4>针对不同需求的专业营养产品线</h4>
+              <p>PetQ 的猫粮系列基于深入的猫咪营养研究开发——不是"一款适合所有猫"的通用粮，而是针对不同生命阶段和健康需求的专属解决方案。</p>
+              <div class="sb-products">
+                <span class="sb-tag">C90K — 幼猫专用</span>
+                <span class="sb-tag">C90 — 成猫日常</span>
+                <span class="sb-tag">C90U — 泌尿护理</span>
+                <span class="sb-tag">羊奶主食罐 — 挑食猫</span>
+                <span class="sb-tag">D90K — 老年猫</span>
+              </div>
+              <a href="https://petq.vn/collections/thuc-an-thu-cung" class="sb-link">查看全部猫粮系列 →</a>
+            </div>
+          </div>
+
+          <div class="readmore-band">
+            <div class="rb-icon">🌿</div>
+            <div class="rb-text">
+              <strong>专题深度文章：猫咪营养学从零开始</strong>
+              猫粮配料表阅读指南、按年龄的喂食时间表、越南热门品牌横评及厌食处理完整方案 →
+              <a href="#">立即阅读 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="cta-strip">
+        <h3>PetQ — 猫咪的最佳选择 🐾</h3>
+        <p>产品品质始终是我们的第一优先。在PetQ，你可能找不到最便宜的产品——但一定能找到真正值得信赖的好产品。</p>
+        <a href="https://petq.vn" class="cta-btn">立即探索 PetQ →</a>
+      </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="toc-box">
+        <h3>文章目录</h3>
+        <ul class="toc-list">
+          <li><a href="#zh-s1"><span class="dot"></span>🔴 异常信号识别</a>
+            <ul class="toc-sub">
+              <li><a href="#">→ 吐白沫、软便处理</a></li>
+              <li><a href="#">→ 触摸叫痛应对</a></li>
+              <li><a href="#">→ 不爱喝水的危害</a></li>
+            </ul>
+          </li>
+          <li><a href="#zh-s2"><span class="dot"></span>🧠 心理与行为</a>
+            <ul class="toc-sub">
+              <li><a href="#">→ 深夜狂奔（ZOOMIES）</a></li>
+              <li><a href="#">→ 肢体语言完全解码</a></li>
+              <li><a href="#">→ 应激信号与减压方法</a></li>
+            </ul>
+          </li>
+          <li><a href="#zh-s3"><span class="dot"></span>🥩 营养入门</a>
+            <ul class="toc-sub">
+              <li><a href="#">→ 3月龄幼猫喂养</a></li>
+              <li><a href="#">→ 干粮vs湿粮选择</a></li>
+              <li><a href="#">→ 厌食挑食解决方案</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="petq-card">
+        <div class="pc-label">🛒 热门产品推荐</div>
+        <div class="pc-product">
+          <div class="pc-name">Churro C90 猫粮</div>
+          <div class="pc-desc">≥90%动物蛋白 · 无谷物 · 成猫适用</div>
+        </div>
+        <div class="pc-product">
+          <div class="pc-name">Churro C90K 幼猫粮</div>
+          <div class="pc-desc">幼猫专用配方 · DHA脑部发育</div>
+        </div>
+        <div class="pc-product">
+          <div class="pc-name">C90U 泌尿护理粮</div>
+          <div class="pc-desc">保护肾脏与泌尿道 · 少喝水猫适用</div>
+        </div>
+        <div class="pc-product">
+          <div class="pc-name">羊奶主食罐</div>
+          <div class="pc-desc">补充水分 · 开胃诱食 · 挑食猫首选</div>
+        </div>
+        <a href="https://petq.vn/collections/all" class="pc-btn">查看全部产品 →</a>
+      </div>
+    </aside>
+  </div>
+</div><!-- /zh -->
+
+<footer class="site-footer">
+  © 2025 <a href="https://petq.vn">PetQ Vietnam</a> · Best Choice for Cats · 147A Trịnh Đình Trọng, TP.HCM · 0901 195 516
+</footer>
+
+<script>
+function switchLang(lang) {
+  document.querySelectorAll('.lang-page').forEach(p => p.classList.remove('show'));
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + lang).classList.add('show');
+  event.currentTarget.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
